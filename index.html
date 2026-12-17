@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARES Detailing — Arrive filthy. Leave glossy.</title>
+  <meta name="description" content="ARES Detailing concept site. Scroll to wash the car, try the demo booking panel and leads dashboard. No real booking is sent.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/frames/frame-001.webp" fetchpriority="high">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#booking">Skip to booking</a>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="ARES Detailing home">ARES <span>Detailing</span></a>
+    <nav aria-label="Main">
+      <a href="#packages">Packages</a>
+      <a href="#leads">Demo leads</a>
+      <a class="nav-cta" href="#booking">Book a detail</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Chapter 1: full-screen dirty SUV. Scrolling scrubs a generated
+         wash video (dirty -> foam -> rinse -> glossy) frame by frame.
+         The poster below is the clean final frame: it is what no-JS and
+         reduced-motion visitors see, and it covers the hero until the
+         first scrub frame has loaded, so the screen is never blank. -->
+    <section class="wash-track" id="washTrack" aria-label="Scroll wash demonstration">
+      <div class="wash-stage">
+        <img class="hero-poster" src="assets/frames/frame-072.webp" alt="Black SUV in a dark detailing bay being washed from dirty to glossy as you scroll" width="1280" height="720" fetchpriority="high">
+        <canvas class="hero-canvas" id="washCanvas" aria-hidden="true"></canvas>
+        <div class="hero-shade" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <h1 id="heroHeadline">Arrive<br>filthy.</h1>
+          <p class="stage-line" id="stageLine">Road grime, meet your match.</p>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="wash-control">
+            <label for="washRange">Wash</label>
+            <input id="washRange" type="range" min="0" max="100" step="1" value="0" aria-describedby="washValue">
+            <output id="washValue" for="washRange">0%</output>
+          </div>
+          <p class="scroll-cue" id="scrollCue"><span>Scroll — wash it clean</span><span class="cue-line" aria-hidden="true"></span></p>
+          <a class="btn btn-primary hero-cta" href="#booking">Book a detail</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: close-up. -->
+    <section class="chapter" id="closer" aria-label="Close-up of foam on paintwork">
+      <img class="chapter-img" data-zoom src="assets/foam-wash.webp" alt="Thick white foam sliding down black paint and over a wheel during a wash" width="1200" height="900" loading="lazy">
+      <div class="chapter-shade" aria-hidden="true"></div>
+      <div class="chapter-copy">
+        <h2>Get<br>closer.</h2>
+        <p>Foam loosens the grit first, so nothing gets dragged across your paint.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 3: polishing. -->
+    <section class="chapter" id="polish" aria-label="Machine polishing black paint">
+      <img class="chapter-img" data-zoom src="assets/polishing.webp" alt="Machine polisher buffing glossy black paint with blue light reflecting across the panel" width="1200" height="900" loading="lazy">
+      <div class="chapter-shade" aria-hidden="true"></div>
+      <div class="chapter-copy">
+        <h2>Swirls gone.<br>Mirror on.</h2>
+        <p>Machine polishing levels the dull patches until reflections read sharp again.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 4: finished car + booking panel on the right. -->
+    <section class="chapter booking-chapter" id="booking" aria-label="Finished car and demo booking panel">
+      <img class="chapter-img" data-zoom src="assets/hero-suv.webp" alt="Pristine glossy black SUV under detailing bay lights, ready to hand back" width="1600" height="900" loading="lazy">
+      <div class="chapter-shade booking-shade" aria-hidden="true"></div>
+      <div class="chapter-copy booking-copy">
+        <h2>Keys back.<br>Heads turn.</h2>
+        <p>Five fields. That is the whole booking.</p>
+      </div>
+
+      <aside class="booking-panel" aria-label="Demo booking form">
+        <h3>Book your detail</h3>
+        <p class="demo-note"><strong>Demo:</strong> this saves a lead in your browser only. No booking is made, no text is sent. Prices are samples.</p>
+        <form id="bookingForm" novalidate>
+          <div class="field">
+            <label for="fName">Your name</label>
+            <input id="fName" name="name" type="text" autocomplete="name" aria-describedby="eName">
+            <p class="error" id="eName" hidden></p>
+          </div>
+          <div class="field">
+            <label for="fCar">Car make and model</label>
+            <input id="fCar" name="car" type="text" autocomplete="off" placeholder="e.g. Lexus IS200" aria-describedby="eCar">
+            <p class="error" id="eCar" hidden></p>
+          </div>
+          <div class="field">
+            <label for="fPackage">Package</label>
+            <select id="fPackage" name="package" aria-describedby="ePackage">
+              <option value="">Choose a package</option>
+              <option value="Refresh">Refresh — £49 sample</option>
+              <option value="Deep Detail">Deep Detail — £99 sample</option>
+              <option value="Showroom Reset">Showroom Reset — £179 sample</option>
+            </select>
+            <p class="error" id="ePackage" hidden></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fDate">Preferred date</label>
+              <input id="fDate" name="date" type="date" aria-describedby="eDate">
+              <p class="error" id="eDate" hidden></p>
+            </div>
+            <div class="field">
+              <label for="fPhone">Mobile</label>
+              <input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="07123 456789" aria-describedby="ePhone">
+              <p class="error" id="ePhone" hidden></p>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-wide" type="submit">Save demo booking</button>
+        </form>
+        <div class="booking-success" id="bookingSuccess" role="status" hidden>
+          <p class="success-title">Demo booking saved.</p>
+          <p>No booking was made and no text was sent. Your lead is waiting in the dashboard.</p>
+          <a class="btn btn-primary btn-wide" href="#welcome">See the lead land</a>
+          <button class="btn btn-ghost-light btn-wide" type="button" id="bookAnother">Book another demo</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Chapter 5: welcome-back screen. -->
+    <section class="welcome" id="welcome" aria-label="Demo owner welcome screen">
+      <img class="welcome-bg" src="assets/interior.webp" alt="" aria-hidden="true" width="1200" height="900" loading="lazy">
+      <div class="welcome-shade" aria-hidden="true"></div>
+      <div class="welcome-card">
+        <p class="welcome-avatar" aria-hidden="true">A</p>
+        <h2>Good to see<br>you again.</h2>
+        <p class="welcome-sub">ARES Detailing owner area — demo entrance, no password needed and nothing to sign into.</p>
+        <a class="btn btn-primary btn-wide" href="#leads">Enter demo dashboard</a>
+      </div>
+    </section>
+
+    <!-- Chapter 6: leads dashboard. -->
+    <section class="leads" id="leads" aria-label="Demo leads dashboard">
+      <div class="dash">
+        <aside class="dash-side">
+          <p class="dash-brand">ARES <span>Detailing</span></p>
+          <nav aria-label="Dashboard">
+            <a class="dash-link is-active" href="#leads" aria-current="page">Leads</a>
+            <a class="dash-link" href="#booking">Booking</a>
+            <a class="dash-link" href="#packages">Packages</a>
+            <a class="dash-link" href="#top">Back to site</a>
+          </nav>
+          <p class="dash-note">Demo data lives in this browser only.</p>
+        </aside>
+        <div class="dash-main">
+          <div class="dash-head">
+            <h2>Leads</h2>
+            <p class="lead-count" id="leadCount" role="status">0 demo leads</p>
+          </div>
+          <p class="dash-sub">Every demo booking lands here instantly. A real version needs a backend so leads reach the business — see TEACH.md.</p>
+          <div class="lead-head-row" aria-hidden="true">
+            <span>Customer</span><span>Package</span><span>Date &amp; mobile</span><span>Status</span><span></span>
+          </div>
+          <div id="leadList"></div>
+          <p class="lead-empty" id="leadEmpty">No demo leads yet. Save a booking in the panel above and it will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages, after the reel sequence, still dark. -->
+    <section class="packages" id="packages">
+      <div class="wrap">
+        <h2>Packages, priced plainly</h2>
+        <p class="lede">Three levels of clean. Every price is a <strong>sample</strong> for this concept — final prices get set before anything goes live.</p>
+        <div class="package-grid">
+          <article class="package">
+            <h3>Refresh</h3>
+            <p class="price">£49 <span>sample</span></p>
+            <ul>
+              <li>Foam pre-wash and hand wash</li>
+              <li>Wheels, tyres and glass</li>
+              <li>Interior vacuum and wipe-down</li>
+            </ul>
+            <a class="btn btn-ghost-light" href="#booking" data-package="Refresh">Choose Refresh</a>
+          </article>
+          <article class="package package-featured">
+            <h3>Deep Detail</h3>
+            <p class="price">£99 <span>sample</span></p>
+            <ul>
+              <li>Everything in Refresh</li>
+              <li>Clay treatment and machine polish</li>
+              <li>Leather cleaned and conditioned</li>
+              <li>Paint sealant for protection</li>
+            </ul>
+            <a class="btn btn-primary" href="#booking" data-package="Deep Detail">Choose Deep Detail</a>
+          </article>
+          <article class="package">
+            <h3>Showroom Reset</h3>
+            <p class="price">£179 <span>sample</span></p>
+            <ul>
+              <li>Everything in Deep Detail</li>
+              <li>Multi-stage paint correction</li>
+              <li>Engine bay and trim restoration</li>
+              <li>Long-life protective coating</li>
+            </ul>
+            <a class="btn btn-ghost-light" href="#booking" data-package="Showroom Reset">Choose Showroom Reset</a>
+          </article>
+        </div>
+        <img class="packages-img" src="assets/interior.webp" alt="Clean black leather SUV interior with seats, dashboard and centre console detailed" width="1200" height="900" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <p><strong>ARES Detailing</strong> — a concept build for learning.</p>
+      <p>Sample prices, demo booking, no real texts sent. Images generated for this project.</p>
+    </div>
+  </footer>
+</body>
+</html>

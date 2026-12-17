@@ -1,0 +1,221 @@
+/* ARES Detailing — near-exact reel sequence, Ares branding.
+   Brand: ink #1C1E25, blue #2857EC, cream #F3EFE6. Angular slashes.
+   Chapters: dirty hero wash -> closer -> polish -> keys back + right
+   booking panel -> welcome -> leads dashboard -> packages.
+   Tokens first; colour literals only in :root. */
+:root{
+  --ink:#1C1E25;
+  --ink-2:#23262f;
+  --panel:rgba(28,30,37,.88);
+  --blue:#2857EC;
+  --blue-bright:#6f93ff;
+  --cream:#F3EFE6;
+  --cream-dim:#d8d2c2;
+  --brown:rgba(96,72,42,.62);
+  --brown-deep:rgba(58,42,24,.72);
+  --foam:rgba(243,239,230,.92);
+  --line:rgba(243,239,230,.18);
+  --error:#ffa08f;
+  --wrap:1240px;
+  --pad:clamp(20px,4vw,56px);
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --display:"Arial Narrow","Helvetica Neue Condensed Black","Roboto Condensed","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--font);font-size:17px;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue-bright);outline-offset:3px}
+.skip{position:absolute;left:16px;top:-80px;z-index:80;background:var(--blue);color:var(--cream);padding:12px 18px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{width:min(var(--wrap),100% - var(--pad)*2);margin-inline:auto}
+
+/* Minimal top bar over the film */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);background:linear-gradient(180deg,rgba(28,30,37,.92),rgba(28,30,37,.55) 70%,rgba(28,30,37,0))}
+.brand{font-family:var(--display);font-weight:900;font-style:italic;font-size:26px;letter-spacing:.03em;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;text-transform:uppercase}
+.brand span{color:var(--blue-bright);margin-left:.35em}
+.topbar nav{display:flex;align-items:center;gap:4px}
+.topbar nav a{text-decoration:none;font-weight:600;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center}
+.topbar nav a:hover{color:var(--blue-bright)}
+.nav-cta{background:var(--blue);color:var(--cream);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding-inline:22px !important}
+.nav-cta:hover{color:var(--cream);background:var(--blue-bright)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 30px;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:transform .18s ease,background-color .18s ease,color .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--blue);color:var(--cream)}
+.btn-primary:hover{background:var(--blue-bright)}
+.btn-ghost-light{background:transparent;color:var(--cream);border:2px solid var(--cream);clip-path:none}
+.btn-ghost-light:hover{background:var(--cream);color:var(--ink)}
+.btn-wide{width:100%}
+
+/* Huge chapter headlines */
+h1,h2{font-family:var(--display);text-transform:uppercase;font-weight:900;font-style:italic;letter-spacing:-.01em;line-height:.92;margin:0}
+h1{font-size:clamp(72px,13vw,190px)}
+.chapter-copy h2,.welcome-card h2{font-size:clamp(58px,9.5vw,138px)}
+
+/* ---- Chapter 1: dirty hero, scroll scrubs the wash video ---- */
+.wash-track{height:300vh;position:relative}
+.wash-stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:var(--ink)}
+.hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s ease}
+.hero-canvas.is-ready{opacity:1}
+.hero-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(28,30,37,.72),rgba(28,30,37,0) 58%),linear-gradient(0deg,rgba(28,30,37,.9),rgba(28,30,37,0) 40%)}
+.hero-copy{position:absolute;left:var(--pad);right:var(--pad);bottom:19svh;pointer-events:none}
+.stage-line{margin:14px 0 0;font-size:clamp(20px,2.6vw,30px);font-weight:800;color:var(--blue-bright);min-height:1.3em;text-shadow:0 2px 14px rgba(28,30,37,.95),0 0 3px rgba(28,30,37,.9)}
+.hero-copy h1{text-shadow:0 4px 30px rgba(28,30,37,.55)}
+.hero-bottom{position:absolute;left:var(--pad);right:var(--pad);bottom:24px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.wash-control{display:flex;align-items:center;gap:10px;background:rgba(28,30,37,.66);border:1px solid var(--line);padding:4px 14px;width:230px}
+.wash-control label{font-weight:800;font-size:14px}
+.wash-control output{font-weight:800;color:var(--blue-bright);min-width:3.2ch;text-align:right}
+input[type=range]{flex:1;min-width:0;min-height:44px;accent-color:var(--blue);cursor:pointer}
+.scroll-cue{margin:0;display:grid;justify-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--cream);opacity:calc(1 - var(--wash,0));text-align:center}
+.cue-line{width:3px;height:34px;background:var(--blue-bright);transform-origin:top;animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.35);opacity:.5}50%{transform:scaleY(1);opacity:1}}
+.hero-cta{flex:none}
+
+/* ---- Chapters 2-4: full-screen close-ups ---- */
+.chapter{position:relative;height:100svh;min-height:560px;overflow:hidden;scroll-margin-top:0}
+.chapter-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.12);will-change:transform}
+.chapter-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(28,30,37,.78),rgba(28,30,37,0) 60%),linear-gradient(0deg,rgba(28,30,37,.92),rgba(28,30,37,0) 46%)}
+.chapter-copy{position:absolute;left:var(--pad);bottom:9svh;max-width:min(760px,calc(100% - var(--pad)*2))}
+.chapter-copy p{margin:16px 0 0;font-size:clamp(18px,2.2vw,23px);color:var(--cream-dim);max-width:42ch}
+
+/* Booking panel on the right, over the finished car */
+.booking-shade{background:linear-gradient(90deg,rgba(28,30,37,.82),rgba(28,30,37,.1) 52%,rgba(28,30,37,.45)),linear-gradient(0deg,rgba(28,30,37,.92),rgba(28,30,37,0) 44%)}
+.booking-copy{bottom:9svh;max-width:52vw}
+.booking-panel{position:absolute;top:88px;right:var(--pad);bottom:28px;width:min(420px,calc(100% - var(--pad)*2));overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--blue);padding:26px 26px 28px;backdrop-filter:blur(8px)}
+.booking-panel h3{margin:0;font-family:var(--display);font-size:38px;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1}
+.demo-note{margin:12px 0 20px;color:var(--cream-dim);font-size:15px}
+.demo-note strong{color:var(--blue-bright)}
+form{display:grid;gap:14px}
+.field{display:grid;gap:5px;min-width:0}
+.field-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.field label{font-weight:800;font-size:15px}
+.field input,.field select{min-height:50px;padding:11px 13px;font:inherit;color:var(--cream);background:rgba(243,239,230,.07);border:2px solid var(--line);border-radius:0;width:100%}
+.field select option{color:var(--ink)}
+.field input[aria-invalid=true],.field select[aria-invalid=true]{border-color:var(--error)}
+.error{margin:0;color:var(--error);font-weight:700;font-size:15px}
+.booking-success{display:grid;gap:14px}
+.booking-success p{margin:0;color:var(--cream-dim)}
+.booking-success .success-title{font-family:var(--display);font-size:34px;font-weight:900;font-style:italic;text-transform:uppercase;color:var(--cream);line-height:1.05}
+
+/* ---- Chapter 5: welcome back ---- */
+.welcome{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;scroll-margin-top:0}
+.welcome-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.7)}
+.welcome-shade{position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(28,30,37,.25),rgba(28,30,37,.88))}
+.welcome-card{position:relative;width:min(480px,calc(100% - var(--pad)*2));text-align:center;background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--blue);padding:40px 36px}
+.welcome-avatar{margin:0 auto 20px;width:72px;height:72px;display:grid;place-items:center;background:var(--blue);color:var(--cream);font-family:var(--display);font-size:40px;font-weight:900;font-style:italic;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.welcome-card h2{font-size:clamp(44px,7vw,68px)}
+.welcome-sub{margin:16px 0 26px;color:var(--cream-dim)}
+
+/* ---- Chapter 6: leads dashboard ---- */
+.leads{min-height:100svh;background:var(--ink-2);padding:96px var(--pad) 72px;scroll-margin-top:0}
+.dash{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0;max-width:var(--wrap);margin-inline:auto;border:1px solid var(--line);background:var(--ink);min-height:calc(100svh - 168px)}
+.dash-side{border-right:1px solid var(--line);padding:28px 22px;display:flex;flex-direction:column;gap:26px}
+.dash-brand{margin:0;font-family:var(--display);font-weight:900;font-style:italic;font-size:24px;text-transform:uppercase}
+.dash-brand span{color:var(--blue-bright)}
+.dash-side nav{display:grid;gap:6px}
+.dash-link{text-decoration:none;font-weight:700;padding:12px 14px;min-height:48px;display:flex;align-items:center;border-left:4px solid transparent}
+.dash-link:hover{color:var(--blue-bright)}
+.dash-link.is-active{background:rgba(40,87,236,.16);border-left-color:var(--blue);color:var(--cream)}
+.dash-note{margin:auto 0 0;color:var(--cream-dim);font-size:14px}
+.dash-main{padding:32px clamp(20px,3.5vw,44px);min-width:0}
+.dash-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.dash-head h2{font-size:clamp(46px,6vw,76px)}
+.lead-count{margin:0;font-weight:900;color:var(--blue-bright);font-size:19px}
+.dash-sub{margin:12px 0 28px;color:var(--cream-dim);max-width:62ch}
+.lead-head-row,.lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.1fr) auto auto;gap:8px 22px;align-items:center}
+.lead-head-row{padding:0 20px 10px;color:var(--cream-dim);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+#leadList{display:grid;gap:12px}
+.lead{border:1px solid var(--line);padding:18px 20px;background:var(--ink-2)}
+.lead strong{font-size:19px}
+.lead span{color:var(--cream-dim)}
+.lead .lead-package{color:var(--blue-bright);font-weight:800}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;background:rgba(40,87,236,.22);color:var(--blue-bright);font-weight:800;font-size:14px;white-space:nowrap}
+.lead-delete{min-height:44px;padding:8px 18px;font:inherit;font-weight:700;background:transparent;color:var(--cream);border:1px solid var(--line);cursor:pointer;transition:background-color .18s ease}
+.lead-delete:hover{background:var(--blue);border-color:var(--blue)}
+.lead-empty{margin:0;border:1px dashed var(--line);padding:30px;color:var(--cream-dim)}
+
+/* Packages after the sequence, still dark */
+.packages{background:var(--ink);padding:clamp(72px,11vh,120px) 0;scroll-margin-top:64px}
+.packages h2{font-size:clamp(44px,6.5vw,84px)}
+.lede{margin:18px 0 0;max-width:60ch;font-size:19px;color:var(--cream-dim)}
+.lede strong{color:var(--blue-bright)}
+.package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.package{border:1px solid var(--line);padding:30px 28px;display:flex;flex-direction:column;background:var(--ink-2)}
+.package h3{margin:0;font-family:var(--display);font-size:32px;font-weight:900;font-style:italic;text-transform:uppercase}
+.price{margin:14px 0 0;font-size:48px;font-weight:900;line-height:1}
+.price span{font-size:15px;font-weight:700;color:var(--blue-bright);vertical-align:super}
+.package ul{margin:20px 0 28px;padding:0;list-style:none;display:grid;gap:10px;color:var(--cream-dim)}
+.package li{padding-left:24px;position:relative}
+.package li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:4px;background:var(--blue-bright);transform:skewX(-24deg)}
+.package .btn{margin-top:auto}
+.package-featured{border-color:var(--blue);box-shadow:10px 10px 0 var(--blue)}
+.packages-img{width:100%;height:clamp(260px,38vw,440px);object-fit:cover;margin-top:44px}
+
+footer{background:var(--ink);border-top:1px solid var(--line);padding:34px 0}
+.footer-row{display:flex;justify-content:space-between;gap:16px 40px;flex-wrap:wrap}
+.footer-row p{margin:0;color:var(--cream-dim)}
+.footer-row strong{color:var(--cream)}
+
+@media (max-width:900px){
+  .package-grid{grid-template-columns:minmax(0,1fr)}
+  .topbar nav a:not(.nav-cta){display:none}
+  .booking-copy{max-width:calc(100% - var(--pad)*2);bottom:auto;top:96px}
+  .booking-copy h2{font-size:clamp(48px,13vw,72px)}
+  .booking-copy p{display:none}
+  .booking-panel{left:var(--pad);right:var(--pad);width:auto;top:auto;bottom:0;max-height:72svh;border-bottom:0}
+  .dash{grid-template-columns:minmax(0,1fr)}
+  .dash-side{border-right:0;border-bottom:1px solid var(--line);padding:20px}
+  .dash-side nav{display:flex;flex-wrap:wrap}
+  .dash-note{display:none}
+  .lead-head-row{display:none}
+  .lead{grid-template-columns:minmax(0,1fr) auto}
+  .lead .lead-package,.lead .lead-when{grid-column:1}
+  .lead .chip{grid-column:1;justify-self:start}
+  .lead-delete{grid-column:2;grid-row:1}
+}
+@media (max-width:560px){
+  .hero-copy{bottom:24svh}
+  .hero-poster{object-position:42% 58%}
+  .hero-bottom{flex-wrap:wrap;bottom:16px}
+  .scroll-cue{order:-1;width:100%}
+  .wash-control{width:190px}
+  .hero-cta{padding-inline:20px}
+  .chapter-copy{bottom:7svh}
+  .field-row{grid-template-columns:minmax(0,1fr)}
+  .welcome-card{padding:32px 24px}
+  .leads{padding-top:84px}
+}
+
+/* Reduced motion: chapters stay readable, slider still washes. */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .wash-track{height:auto}
+  .wash-stage{position:relative;height:100svh}
+  .chapter-img{transform:none}
+  .cue-line{animation:none}
+  .btn,.lead-delete,.hero-canvas{transition:none}
+  .btn:hover{transform:none}
+}
+
+/* Fix round: hidden must win over grid, mobile hero spacing,
+   chapter headline scale. */
+[hidden]{display:none !important}
+.chapter-copy h2{font-size:clamp(54px,7.8vw,112px)}
+.dash-brand{white-space:nowrap;font-size:21px}
+.topbar nav a{white-space:nowrap}
+@media (max-width:560px){
+  .brand{font-size:21px}
+  .nav-cta{padding-inline:16px !important}
+  .hero-copy{bottom:33svh}
+  .stage-line{font-size:19px}
+  .scroll-cue{font-size:14px}
+  .cue-line{height:22px}
+}
+.booking-panel{bottom:auto;max-height:calc(100svh - 116px)}
+@media (max-width:900px){.booking-panel{bottom:0;max-height:72svh}}

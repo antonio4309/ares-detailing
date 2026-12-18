@@ -60,13 +60,31 @@
       </div>
     </section>
 
-    <!-- Chapter 3: polishing. -->
-    <section class="chapter" id="polish" aria-label="Machine polishing black paint">
-      <img class="chapter-img" data-zoom src="assets/polishing.webp" alt="Machine polisher buffing glossy black paint with blue light reflecting across the panel" width="1200" height="900" loading="lazy">
-      <div class="chapter-shade" aria-hidden="true"></div>
-      <div class="chapter-copy">
-        <h2>Swirls gone.<br>Mirror on.</h2>
-        <p>Machine polishing levels the dull patches until reflections read sharp again.</p>
+    <!-- Chapter 3: scratch close-up. Scrolling scrubs a generated
+         polish video (scratch + swirls under inspection light ->
+         polisher buffs -> mirror paint) frame by frame, same system
+         as the hero wash. The poster is the mirror final frame: it is
+         what no-JS and reduced-motion visitors see, and it covers the
+         stage until the first scrub frame has loaded. -->
+    <section class="wash-track polish-track" id="polish" aria-label="Scroll polish demonstration: scratch polished out of black paint">
+      <div class="wash-stage polish-stage">
+        <img class="hero-poster polish-poster" src="assets/polish-frames/polish-060.webp" alt="Mirror-black paint after machine polishing, sharp blue and white reflections, scratch gone" width="1280" height="720" loading="lazy">
+        <canvas class="hero-canvas" id="polishCanvas" aria-hidden="true"></canvas>
+        <div class="hero-shade" aria-hidden="true"></div>
+
+        <div class="hero-copy polish-copy">
+          <h2 id="polishHeadline">Swirls gone.<br>Mirror on.</h2>
+          <p class="stage-line" id="polishStageLine">Mirror paint. Sharp reflections.</p>
+        </div>
+
+        <div class="hero-bottom polish-bottom">
+          <div class="wash-control">
+            <label for="polishRange">Polish</label>
+            <input id="polishRange" type="range" min="0" max="100" step="1" value="0" aria-describedby="polishValue">
+            <output id="polishValue" for="polishRange">0%</output>
+          </div>
+          <p class="scroll-cue polish-cue"><span>Scroll — polish it out</span><span class="cue-line" aria-hidden="true"></span></p>
+        </div>
       </div>
     </section>
 

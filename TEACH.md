@@ -13,7 +13,7 @@ labels are paraphrased with the same meaning, in the same order.
 |---|---|---|---|
 | 1 | Full-screen dirty SUV, huge headline, "scroll to wash it" cue; scrolling washes it into a pristine black SUV | "ARRIVE FILTHY." over a full-bleed dirty SUV, scroll cue at bottom centre, minimal nav; scrolling plays the wash (foam, rinse) and the headline flips to "LEAVE GLOSSY." at the end | Sticky stage in a 300vh track; scroll scrubs a generated wash video extracted to frames on a canvas; see section 2 |
 | 2 | Close-up stage, huge headline meaning "look closer" | "GET CLOSER." over the foam/wheel close-up, full screen | `.chapter` = 100svh, image slowly zooms out on scroll (`data-zoom`, transform only) |
-| 3 | Polishing stage, huge headline meaning "swirls out, glass on" | "SWIRLS GONE. MIRROR ON." over the machine-polisher close-up | Same chapter system, polishing image |
+| 3 | Polishing stage, huge headline meaning "swirls out, glass on" | "SEE THE SCRATCH." over a scratched, swirled panel under inspection light; scrolling brings the polisher in, buffs the scratch out and flips the headline to "SWIRLS GONE. MIRROR ON." | Second scroll-video chapter, same system as chapter 1: sticky stage in a 260vh track, 60 frames scrubbed on canvas; see section 2 |
 | 4 | Finished car, huge headline meaning "keys back, jaw drops", booking panel on the **right** over the car, success state | "KEYS BACK. HEADS TURN." left, booking panel anchored right over the glossy SUV; submit swaps the panel to a success state ("Demo booking saved.") with a button onward | Panel is absolutely positioned right on desktop, a bottom sheet on mobile; form validates, saves to `localStorage`, success replaces the form in the same panel |
 | 5 | Login / welcome-back screen | "GOOD TO SEE YOU AGAIN." card over the interior shot, one tap to enter, clearly a demo entrance with no password | Full-screen section, centred card; no fake credential fields |
 | 6 | LEADS dashboard listing customer inquiries | Dashboard shell: sidebar (Leads / Booking / Packages), "LEADS" head, count, table-style rows with a "New demo" status chip and Delete | Leads render from `localStorage`; empty state when none |
@@ -88,6 +88,40 @@ track collapses to one screen showing the clean final frame, and
 the slider scrubs the frames without any scroll-jacking. Stage
 lines change with progress (grime → foam → rinse → clean) and the
 headline flips to "LEAVE GLOSSY." at 92% — the reel's payoff.
+
+**Second scroll-video chapter (added 18 Dec 2026): the scratch.**
+Ant asked for a close-up where you see a scratch and a polishing
+machine fixes it, so chapter 3 now reuses the exact same method
+instead of a static image. A second generated 10s clip — obvious
+diagonal scratch + swirls under an inspection light → polisher
+enters and buffs, scratch disappearing behind the pad → mirror
+paint with sharp blue/white reflections — extracted the same way:
+
+```sh
+ffmpeg -i ares-detailing-scratch-polish.mp4 \
+  -vf fps=6 -c:v libwebp -quality 48 -compression_level 6 \
+  assets/polish-frames/polish-%03d.webp
+```
+
+That is **60 frames at 1280×720, 1.10 MB total** (~18 KB each —
+dark close-up paint compresses far better than the full-car wash,
+so 6fps is plenty smooth and light). The scrub code is now one
+shared `createScrubber()` factory in `app.js`; each chapter is a
+config (track, canvas, frame folder/count, headline + stage-line
+stages, portrait focal point, deep-link param `?wash=` /
+`?polish=`). Differences that matter: the polish track is 260vh
+(a close-up needs less travel than the full wash), its portrait
+focal point sits right of centre (0.56) so the scratch crossing
+and the pad both survive the phone crop, its frames only start
+preloading as the chapter approaches (`IntersectionObserver`,
+1200px ahead) so they never compete with the hero, and its poster
+/ no-JS / reduced-motion frame is the mirror final frame with the
+"SWIRLS GONE. MIRROR ON." headline. Headlines track the story:
+"SEE THE SCRATCH." → "MACHINE ON. SWIRLS OFF." at 22% → "SWIRLS
+GONE. MIRROR ON." at 85%. Same honest rules: `Save-Data` gets
+every 3rd frame, nearest-loaded drawing, slider scrubs under
+reduced motion. Lesson: once the scrubber exists, a new chapter
+is one video + one frame extraction + one config block.
 
 ## 3. Booking, welcome, leads — honestly
 
